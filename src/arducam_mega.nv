@@ -89,6 +89,7 @@
 //     320x320) are the legacy codes; the SDK's own enumeration, 0 to 13, is
 //     the code of the new family, and `legacyMode` maps one to the other.
 
+use std.math
 use embedded_hal.{ BoardSpi, BoardGpio, BoardTimer, SpiBus, GpioOut }
 use dev_bus.{ DeviceWiring, DevBytes }
 
@@ -713,11 +714,7 @@ pub fn chunk_read<P: MegaPort>(p: P, var st: MegaState, n: Int, var dst: MegaChu
     dst.clear()
     if n <= 0 or st.left <= 0
         return 0
-    var k = n
-    if k > st.left
-        k = st.left
-    if k > CHUNK_MAX
-        k = CHUNK_MAX
+    let k = math.min(math.min(n, st.left), CHUNK_MAX)
     if not p.burst(st.first, k, var dst)
         return 0
     st.first = false

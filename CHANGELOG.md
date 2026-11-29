@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.3 — 2026-11-29
+
+The package asks for devices-nv ^0.4.1, the release the migrated drivers ask for, and for novo 0.26.3 or later, for the minimum that the standard library holds.
+
+### Changed
+
+- `chunk_read` cuts the count to what is left and to the chunk size with `math.min`.  No signature and no answer changed.
+- `spi_setup` keeps its body: `dev_bus.wiring_spi_setup` in its place makes the image of `examples/capture.nv` 88 bytes larger on nrf52840-dk, 48 on nrf54lm20-dk and 56 on nrf52-qemu.  `MegaPort` reads a register in a transaction of its own framing, with a dummy byte, and has no `read_regs`, so `RegPort` does not apply.
+- Image size of `examples/capture.nv`, flash total, before and after: 14,268 bytes on nrf52840-dk, 14,480 on nrf54lm20-dk and 13,320 on nrf52-qemu, equal in each.
+
 ## 0.1.2 — 2026-11-27
 
 The capture example, in the README and in `examples/capture.nv`, calls `cam.finish()` without a binding.  No signature of the package changed.
